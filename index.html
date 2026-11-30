@@ -80,12 +80,15 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 .hero-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:88px 16px calc(clamp(48px,8vh,96px) + 40px)}
 .kicker{display:flex;flex-direction:column;gap:6px;font:700 clamp(15px,1.3vw,18px)/1.2 var(--label);text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.6)}
 .hero h1{margin:clamp(8px,2vh,20px) 0 0;line-height:0;width:min(640px,72vw,calc(52svh * 1.166))}
+.hero h1{position:relative}
+.hero h1 canvas{position:absolute;left:-14%;top:-14%;width:128%;height:128%;pointer-events:none}
+.hero h1.is3d img{visibility:hidden}
 .hero h1 img{width:100%;height:auto;filter:drop-shadow(0 6px 0 #1c3c25) drop-shadow(0 10px 24px rgba(0,0,0,.35))}
 .btn-sm{min-height:44px;padding:0 22px;font-size:14px;line-height:1;letter-spacing:.02em;box-shadow:0 3px 0 var(--espresso)}
 .btn-sm:hover{background:#cf2222}
 .hero-btn{margin-top:clamp(24px,4vh,40px);box-shadow:0 3px 0 var(--espresso),0 8px 20px rgba(0,0,0,.25)}
 .cta-row{display:flex;justify-content:center;margin-top:clamp(36px,5vw,56px)}
-.t3d{display:inline-block;transform-style:preserve-3d;will-change:transform;animation:in3d .9s cubic-bezier(.2,.8,.2,1) both}
+.t3d{display:block}
 @keyframes in3d{from{transform:perspective(900px) rotateX(60deg) translateY(.15em)}to{opacity:1;transform:perspective(900px) rotateX(0) rotateY(0)}}
 @media (prefers-reduced-motion:reduce){.t3d{animation:none}}
 
@@ -565,35 +568,6 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
   const go=dir=>{const i=Math.max(0,Math.min(cards.length-1,cur()+dir));cards[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})};
   document.querySelectorAll('.gal-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.dir)));
   tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
-  // título 3D: segue o mouse no computador e a inclinação do celular
-  const t3=document.getElementById('t3d');
-  if(t3&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    const cols=['#6b3434','#5E2D2D','#5E2D2D','#552828','#4b2323','#412020','#381b1b'];
-    let tx=0,ty=0,cx=0,cy=0,depth=0,last=0,on=true,started=performance.now();
-    const clamp=v=>Math.max(-1,Math.min(1,v));
-    const paint=()=>{
-      const dx=(.6-cx*.6)*1.3,dy=(.8+cy*.4)*1.3;
-      const u=t3.offsetWidth*.0042*depth,g=['#2a4d33','#1c3c25','#1c3c25','#163020','#11271a','#0d1f14'];
-      t3.style.filter=g.map((c,i)=>`drop-shadow(${(dx*u).toFixed(2)}px ${(dy*u).toFixed(2)}px 0 ${c})`).join(' ')+` drop-shadow(${(dx*8).toFixed(1)}px ${(dy*14).toFixed(1)}px 18px rgba(0,0,0,${(.35*depth).toFixed(2)}))`;
-      t3.style.transform=`perspective(900px) rotateX(${(-cy*16).toFixed(2)}deg) rotateY(${(cx*20).toFixed(2)}deg)`;
-    };
-    const loop=now=>{
-      if(!on)return;
-      const el=now-started;
-      depth=Math.min(1,el/1300);
-      if(now-last>2500){const k=now/1000;tx=Math.sin(k*.7)*.35;ty=Math.cos(k*.55)*.22}
-      cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;paint();requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-    new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop)}on=v}).observe(document.querySelector('.hero'));
-    document.querySelector('.hero').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();tx=clamp((e.clientX-r.left)/r.width*2-1);ty=clamp((e.clientY-r.top)/r.height*2-1);last=performance.now()});
-    const ori=e=>{if(e.gamma==null)return;tx=clamp(e.gamma/25);ty=clamp((e.beta-45)/25);last=performance.now()};
-    const DOE=window.DeviceOrientationEvent;
-    if(DOE&&typeof DOE.requestPermission==='function'){
-      const ask=()=>{DOE.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',ori)}).catch(()=>{})};
-      addEventListener('touchend',ask,{once:true});
-    }else if(DOE){addEventListener('deviceorientation',ori)}
-  }
   {const n=document.getElementById('cdN'),t=document.getElementById('cdT');
    const now=new Date(),start=new Date(2027,1,5),end=new Date(2027,1,10);
    const d=Math.ceil((start-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
@@ -647,6 +621,55 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
   if(LINK_INSCRICAO){document.querySelectorAll('a[href="#inscricao"]').forEach(a=>{a.href=LINK_INSCRICAO;a.target='_blank';a.rel='noopener'})}
   else{document.querySelectorAll('.js-insc').forEach(a=>{a.removeAttribute('target')})}
 }
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
+const h1=document.querySelector('.hero h1'),hero=document.querySelector('.hero');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{
+  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,1,5000);
+  scene.add(new THREE.AmbientLight(0xffffff,1.1));
+  const key=new THREE.DirectionalLight(0xfff3dc,2.2);key.position.set(-300,500,900);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xbfe6ff,.9);rim.position.set(600,-200,300);scene.add(rim);
+  const data=await new SVGLoader().loadAsync('img/marca/lettering-creme.svg');
+  const front=new THREE.MeshStandardMaterial({color:0xe9e4d2,roughness:.55,metalness:0});
+  const side=new THREE.MeshStandardMaterial({color:0x1c3c25,roughness:.8,metalness:0});
+  const grp=new THREE.Group();
+  const opts={depth:62,bevelEnabled:true,bevelThickness:4,bevelSize:2.2,bevelSegments:3,curveSegments:10};
+  for(const path of data.paths){for(const sh of SVGLoader.createShapes(path)){const g=new THREE.ExtrudeGeometry(sh,opts);grp.add(new THREE.Mesh(g,[front,side]))}}
+  grp.scale.set(1,-1,1);
+  const box=new THREE.Box3().setFromObject(grp),c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
+  grp.position.set(-c.x,-c.y,-c.z);
+  const piv=new THREE.Group();piv.add(grp);scene.add(piv);piv.rotation.z=-.05;
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;
+    const vis=sz.x*1.3;cam.position.z=(vis/cam.aspect)/2/Math.tan(THREE.MathUtils.degToRad(cam.fov/2));cam.updateProjectionMatrix()};
+  h1.appendChild(cv);h1.classList.add('is3d');fit();new ResizeObserver(fit).observe(cv);
+  let tx=0,ty=0,cx=0,cy=0,last=0,on=true;const t0=performance.now();
+  const cl=v=>Math.max(-1,Math.min(1,v));
+  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=hero.getBoundingClientRect();tx=cl((e.clientX-b.left)/b.width*2-1);ty=cl((e.clientY-b.top)/b.height*2-1);last=performance.now()});
+  const ori=e=>{if(e.gamma==null)return;tx=cl(e.gamma/22);ty=cl((e.beta-45)/22);last=performance.now()};
+  const DOE=window.DeviceOrientationEvent;
+  if(DOE&&typeof DOE.requestPermission==='function'){addEventListener('touchend',()=>{DOE.requestPermission().then(x=>{if(x==='granted')addEventListener('deviceorientation',ori)}).catch(()=>{})},{once:true})}
+  else if(DOE)addEventListener('deviceorientation',ori);
+  const ease=t=>1-Math.pow(1-t,3);
+  const frame=now=>{
+    if(!on)return;
+    const k=RM?1:Math.min(1,(now-t0)/1400),e=ease(k);
+    if(!RM&&now-last>2500){const s=now/1000;tx=Math.sin(s*.6)*.6;ty=Math.cos(s*.45)*.35}
+    cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+    piv.rotation.y=RM?-.25:cx*.65+(1-e)*-1.2;
+    piv.rotation.x=RM?.12:cy*.35+(1-e)*.9;
+    piv.position.y=(1-e)*-sz.y*.4;
+    r.render(scene,cam);if(!RM)requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  if(!RM)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(frame)}on=v}).observe(hero);
+}catch(err){console.warn('3D indisponível',err)}
 </script>
 </body>
 </html>
