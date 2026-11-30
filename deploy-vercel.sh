@@ -21,7 +21,7 @@ AUTH=()
 
 # Arquivos que vão para o site (a prancha de 2,7 MB não é usada pela página)
 mapfile -t ARQUIVOS < <(
-  { echo index.html; echo styles.css; echo script.js; find assets -type f; } |
+  { echo index.html; find img fonts assets -type f; } |
   grep -v 'prancha-original-completa' | sort
 )
 
