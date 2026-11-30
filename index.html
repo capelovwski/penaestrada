@@ -110,18 +110,16 @@ nav .side a.go:hover{color:var(--ivory)}
   .w-more p{margin-top:16px}
 }
 
-.prev{margin-top:clamp(56px,7vw,88px)}
-.prev h3{font:clamp(36px,4vw,50px)/1 var(--script);color:var(--green);text-transform:none}
-.albs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
-.alb{display:flex;align-items:center;gap:18px;padding:18px 22px;border:3px solid var(--carbon);border-radius:20px;background:#fff;text-decoration:none;color:var(--carbon);box-shadow:5px 5px 0 var(--carbon);transition:transform .2s,box-shadow .2s}
-.alb:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--carbon)}
-.alb-y{font:clamp(48px,5vw,64px)/1 var(--display);color:var(--red)}
-.alb-t{flex:1;display:flex;flex-direction:column;gap:6px}
-.alb-t small{font:700 12px/1 var(--label);text-transform:uppercase;color:var(--green)}
-.alb-t b{font:26px/1 var(--script);font-weight:400;color:var(--espresso)}
-.alb-go{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 var(--label);text-transform:uppercase;white-space:nowrap}
-.alb-go svg{width:16px;height:16px}
-@media(max-width:420px){.alb{flex-wrap:wrap}.alb-go{width:100%}}
+.prev{margin-top:clamp(48px,6vw,72px)}
+.alb25{display:flex;align-items:center;gap:20px;max-width:760px;margin:0 auto;padding:18px 24px;border-radius:22px;text-decoration:none;color:#1d3a5c;background:linear-gradient(115deg,#bfe6f7 0 55%,#f9c6d8 55% 100%);box-shadow:5px 5px 0 #e889ac;transition:transform .2s,box-shadow .2s}
+.alb25:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #e889ac}
+.alb25 .alb-y{font:clamp(48px,5vw,64px)/1 var(--display);color:#e0557f}
+.alb25 .alb-t{flex:1;display:flex;flex-direction:column;gap:6px}
+.alb25 small{font:700 12px/1 var(--label);text-transform:uppercase;color:#2f6f9a}
+.alb25 b{font:clamp(22px,2.4vw,28px)/1.05 var(--script);font-weight:400;color:#1d3a5c}
+.alb25 .alb-go{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 var(--label);text-transform:uppercase;white-space:nowrap;background:#fff;padding:12px 14px;border-radius:999px;color:#c23d67}
+.alb25 .alb-go svg{width:16px;height:16px}
+@media(max-width:520px){.alb25{flex-wrap:wrap;background:linear-gradient(160deg,#bfe6f7 0 60%,#f9c6d8 60% 100%)}.alb25 .alb-go{width:100%;justify-content:center}}
 /* VERSÍCULO */
 
 .verse{background:var(--green);padding-block:clamp(72px,9vw,128px)}
@@ -365,11 +363,11 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
     </div>
   </div>
   <div class="wrap prev">
-    <h3>Edições anteriores</h3>
-    <div class="albs">
-      <a class="alb" href="https://www.flickr.com/photos/ibbfotografia/albums/72177720324165514" target="_blank" rel="noopener"><span class="alb-y">’25</span><span class="alb-t"><small>Pé na Estrada</small><b>Rio Negro</b></span><span class="alb-go">Ver álbum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <a class="alb" href="https://www.flickr.com/photos/ibbfotografia/albums/72177720332009407" target="_blank" rel="noopener"><span class="alb-y">’26</span><span class="alb-t"><small>Pé na Estrada</small><b>Rio Negro</b></span><span class="alb-go">Ver álbum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-    </div>
+    <a class="alb25" href="https://www.flickr.com/photos/ibbfotografia/albums/72177720324165514" target="_blank" rel="noopener">
+      <span class="alb-y">’25</span>
+      <span class="alb-t"><small>Reviva a VM 2025</small><b>Pé na Estrada · Rio Negro</b></span>
+      <span class="alb-go">Ver fotos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </a>
   </div>
   <div class="cta-row"><a class="btn btn-sm" href="#inscricao">Fazer inscrição</a></div>
 </section>
@@ -590,7 +588,7 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
   {const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
    const set=(sel,cls,step,base)=>document.querySelectorAll(sel).forEach((e,i)=>{e.classList.add('rv');if(cls)e.classList.add(cls);e.style.setProperty('--d',((base||0)+i*(step||0))+'ms')});
    set('.ticket','rv-s');
-   set('.welcome h2','rv-l');set('.welcome .lead','',0,120);set('.w-more','',0,200);set('.gal','rv-r',0,150);set('.gal-ctl','',0,300);set('.prev h3','rv-l');set('.alb','',120);
+   set('.welcome h2','rv-l');set('.welcome .lead','',0,120);set('.w-more','',0,200);set('.gal','rv-r',0,150);set('.gal-ctl','',0,300);set('.alb25','rv-s');
    set('.card-post','rv-tilt');
    set('.fazer h2','rv-s');set('.fazer .sub','',0,120);set('.map g','rv-pop',160,150);set('.geo-def>div','rv-r',140);set('.all-t','');set('.acts li','',110);
    set('.inf-photo','rv-l');set('.inf-side h2','rv-r');set('.facts>div','rv-r',110,120);set('.route-t','rv-l');set('.route li','',220,300);
