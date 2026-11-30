@@ -232,6 +232,11 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
 .mascot span{width:82%;aspect-ratio:1;border-radius:50%;border:3px dashed var(--ivory);display:grid;place-content:center;text-align:center;color:var(--ivory);font-weight:700;font-size:14px;padding:12px}
 .mascot strong{display:block;font:32px/1 var(--script);color:var(--yellow);margin-bottom:6px;font-weight:400}
 /* ANIMAÇÕES DE ROLAGEM */
+.hero{--p:0}
+.hero-bg{transform:scale(calc(1 + var(--p) * .12));transform-origin:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:#1a0f0c;opacity:calc(var(--p) * .55);pointer-events:none}
+.hero-body{transform:translateY(calc(var(--p) * 90px)) scale(calc(1 - var(--p) * .08))}
+
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
 .js .rv-l{transform:translateX(-56px)}.js .rv-r{transform:translateX(56px)}
 .js .rv-s{transform:scale(.6)}.js .rv-pop{transform:scale(.3) rotate(-12deg);transition-timing-function:ease,cubic-bezier(.3,1.6,.5,1)}
@@ -579,9 +584,9 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
       io.unobserve(t)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
    document.querySelectorAll('.rv,.route').forEach(e=>io.observe(e));
    // barra de progresso + parallax da capa
-   const bar=document.getElementById('bar'),bg=document.querySelector('.hero-bg');let tk=false;
+   const bar=document.getElementById('bar'),hero=document.querySelector('.hero');let tk=false;
    const onS=()=>{const h=document.documentElement,max=h.scrollHeight-innerHeight,y=scrollY;bar.style.transform='scaleX('+(max>0?y/max:0)+')';
-     if(!RM&&bg&&y<innerHeight*1.2)bg.style.transform='translateY('+(y*.3)+'px) scale(1.06)';tk=false};
+     if(!RM&&hero&&y<innerHeight*1.3){const k=Math.min(1,y/innerHeight);hero.style.setProperty('--p',k.toFixed(3))}tk=false};
    addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();}
   // LINK DE INSCRIÇÃO: cole aqui o endereço do site de inscrição
   const LINK_INSCRICAO='';
