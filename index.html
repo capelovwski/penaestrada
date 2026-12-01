@@ -284,6 +284,10 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:860px){.seal{display:none}}
 @media (prefers-reduced-motion:reduce){.seal{animation:none}.bus{transition:none}}
+/* TEXTURA */
+body::after{content:"";position:fixed;inset:-50%;z-index:2147483000;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
 /* RODAPÉ */
 .foot{position:relative;display:flex;flex-direction:column;background:var(--red);color:var(--ivory);overflow:hidden;isolation:isolate}
 .foot-in{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(80px,9vw,128px) max(5vw,20px) clamp(56px,6vw,88px);min-height:clamp(520px,50vw,700px);display:flex;align-items:center}
