@@ -47,9 +47,9 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 /* CABEÇALHO */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);pointer-events:none}
 .topbar>*{pointer-events:auto}
-.topbar::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s,background .35s;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);background:rgba(28,18,15,.38);pointer-events:none}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:170%;z-index:-1;opacity:0;transition:opacity .35s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:linear-gradient(rgba(28,18,15,.45),rgba(28,18,15,0));-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);pointer-events:none}
 .topbar.past::before{opacity:1}
-.topbar.past[data-tone=light]::before{background:rgba(255,246,226,.78)}
+.topbar.past[data-tone=light]::before{background:linear-gradient(rgba(255,246,226,.92),rgba(255,246,226,0))}
 .cross{display:block;padding:6px 0;color:var(--ivory);transition:color .35s}
 .topbar[data-tone=light] .cross{color:var(--espresso)}
 .cross-logo{display:block;width:clamp(96px,9vw,128px);aspect-ratio:480/181;background:currentColor;-webkit-mask:url(img/marca/cross.webp) center/contain no-repeat;mask:url(img/marca/cross.webp) center/contain no-repeat}
