@@ -3,7 +3,8 @@
 <head>
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5a86">
 <title>VM Pé na Estrada</title>
 <meta name="description" content="Viagem Missionária Pé na Estrada, em Ponta Grossa, PR.">
 <link rel="preload" as="image" href="img/estrada-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
@@ -45,9 +46,9 @@ p{margin:0}
 a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
 /* CABEÇALHO */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);pointer-events:none}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px) 14px;pointer-events:none}
 .topbar>*{pointer-events:auto}
-.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:170%;z-index:-1;opacity:0;transition:opacity .35s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:linear-gradient(rgba(28,18,15,.45),rgba(28,18,15,0));-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);pointer-events:none}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:-120px;height:calc(170% + 120px);z-index:-1;opacity:0;transition:opacity .35s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:linear-gradient(rgba(28,18,15,.45),rgba(28,18,15,0));-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none}
 .topbar.past::before{opacity:1}
 .topbar.past[data-tone=light]::before{background:linear-gradient(rgba(255,246,226,.92),rgba(255,246,226,0))}
 .cross{display:block;padding:6px 0;color:var(--ivory);transition:color .35s}
@@ -570,7 +571,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:2147483000;pointer-even
      addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();}}
   // cabeçalho: cor do logo conforme o fundo
   {const tb=document.getElementById('topbar'),zones=[...document.querySelectorAll('[data-hd]')];
-   const tone=()=>{const y=40;let t='dark';for(const z of zones){const r=z.getBoundingClientRect();if(r.top<=y&&r.bottom>y){t=z.dataset.hd;break}}tb.dataset.tone=t;tb.classList.toggle('past',scrollY>innerHeight*.8)};
+   const meta=document.querySelector('meta[name=theme-color]');
+   const tone=()=>{const y=40;let t='dark',zz=null;for(const z of zones){const r=z.getBoundingClientRect();if(r.top<=y&&r.bottom>y){t=z.dataset.hd;zz=z;break}}tb.dataset.tone=t;const past=scrollY>innerHeight*.8;tb.classList.toggle('past',past);let tc='#2b5a86';if(past&&zz){const bg=getComputedStyle(zz).backgroundColor;tc=(bg&&bg!=='rgba(0, 0, 0, 0)')?bg:(t==='light'?'#fff6e2':'#2a1a16')}if(meta.content!==tc)meta.content=tc};
    addEventListener('scroll',()=>requestAnimationFrame(tone),{passive:true});addEventListener('resize',tone);tone();}
   // animações de rolagem
   {const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
