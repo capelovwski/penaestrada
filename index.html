@@ -82,12 +82,6 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 @media (prefers-reduced-motion:reduce){.t3d{animation:none}}
 
 /* BILHETE */
-.ticket{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;margin:-56px auto 0;width:calc(100% - 2 * max(5vw,16px));background:var(--ivory);border:3px solid var(--carbon);border-radius:18px;box-shadow:6px 6px 0 var(--carbon)}
-.ticket>div{padding:18px 16px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
-.ticket>div+div{border-left:3px dashed rgba(35,35,35,.3)}
-.ticket small{font:700 12px/1 var(--label);text-transform:uppercase;color:var(--red)}
-.ticket b{white-space:nowrap;font:clamp(18px,3vw,34px)/1 var(--display);text-transform:uppercase;color:var(--espresso);font-weight:400}
-.ticket span{font-size:14px;line-height:1.2;color:#4a4a4a;letter-spacing:-.02em}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
 
 /* BEM-VINDO */
@@ -105,7 +99,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 .pc{align-self:center;flex:0 0 100%;margin:0;scroll-snap-align:center;background:#fff;padding:10px 10px 0;border-radius:6px;box-shadow:0 10px 24px rgba(35,35,35,.18)}
 .pc.h img{aspect-ratio:4/3}
 .pc img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
-.pc::after{content:"Pé na Estrada";display:block;font:30px/1 var(--script);color:var(--red);text-align:center;padding:12px 0 14px}
+.pc{padding-bottom:10px!important}
 .gal-ctl{display:flex;align-items:center;justify-content:center;gap:14px}
 .gal-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--carbon);background:transparent;color:var(--carbon);display:grid;place-items:center;cursor:pointer;padding:0}
 .gal-btn svg{width:20px;height:20px}
@@ -139,15 +133,10 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 .stamp>div{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--willow)}
 .stamp img{width:100%;height:100%;object-fit:cover}
 .stamp span{position:absolute;left:5px;bottom:4px;font:700 10px/1 var(--label);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.cp-lines{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:4px}
-.cp-lines li{display:flex;gap:10px;align-items:baseline;border-bottom:2px solid rgba(35,35,35,.2);padding:10px 0 8px}
-.cp-lines span{font:700 12px/1 var(--label);text-transform:uppercase;color:#555;flex:none;width:3.6em}
-.cp-lines b{font:26px/1.1 var(--script);color:var(--espresso);font-weight:400}
 @media(max-width:760px){
   .card-post{grid-template-columns:minmax(0,1fr);transform:rotate(-1deg)}
   .cp-msg{padding-right:0;border-right:0;order:2}
   .cp-addr{order:1;padding-bottom:20px;border-bottom:2px solid rgba(35,35,35,.18)}
-  .cp-lines{display:none}
   .postmark{width:150px}.stamp{width:84px}
 }
 
@@ -218,13 +207,18 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 .route h4{margin:4px 0 0;font:24px/1 var(--display);text-transform:uppercase;font-weight:400}
 .route p{font-size:15px;color:#d8efd4;max-width:28ch}
 @media(max-width:860px){
-  .asphalt{position:absolute;left:0;top:0;bottom:0;width:56px;height:auto;border-radius:28px}
-  .asphalt i{left:50%;right:auto;top:24px;bottom:24px;width:4px;height:auto;margin:0 0 0 -2px;background:repeating-linear-gradient(180deg,var(--yellow) 0 22px,transparent 22px 40px);transform:scaleY(0);transform-origin:top}
-  .bus{display:none}
-  .route{margin:0;grid-template-columns:minmax(0,1fr);gap:26px;padding:18px 0}
-  .route li{padding:0 0 0 76px;position:relative}
-  .stop{position:absolute;left:-4px;top:-6px;width:64px;height:64px}
-  .route small{margin-top:0}
+  .road{margin-top:24px}
+  .asphalt{position:absolute;left:12px;top:8px;bottom:8px;width:34px;height:auto;border-radius:17px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
+  .asphalt i{left:50%;right:auto;top:18px;bottom:18px;width:3px;height:auto;margin:0 0 0 -1.5px;background:repeating-linear-gradient(180deg,var(--yellow) 0 16px,transparent 16px 30px);transform:scaleY(0);transform-origin:top}
+  .road.in .asphalt i,.asphalt i{transform:scaleY(var(--k,0));transition:none}
+  .bus,.road.in .bus{display:none!important;display:block;left:50%;top:0;width:50px;height:50px;box-sizing:border-box;padding:12px 6px;object-fit:contain;background:var(--ivory);border:3px solid #1d2a20;border-radius:50%;transform:translate(-50%,var(--by,0px));transition:none;z-index:3;filter:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .route{margin:0;grid-template-columns:minmax(0,1fr);gap:14px;padding:0}
+  .route li{position:relative;margin-left:64px;padding:16px 18px 18px;gap:6px;border-radius:18px;background:rgba(255,246,226,.07);border:1.5px solid rgba(255,246,226,.16);transition:background .3s,border-color .3s}
+  .stop{position:absolute;left:-49px;top:18px;width:36px;height:36px;font-size:18px;border:3px solid #1d2a20;box-shadow:none;background:#1d2a20;color:var(--yellow);z-index:2;transition:background .3s,color .3s,transform .3s}
+  .route li.done .stop{background:var(--yellow);color:var(--espresso);transform:scale(1.12)}
+  .route small{margin-top:0;font-size:11px;padding:6px 9px}
+  .route h4{font-size:22px}
+  .route p{font-size:15px;max-width:none}
 }
 .route-t{margin-top:clamp(56px,7vw,88px);font:clamp(40px,4.4vw,56px)/1 var(--script);text-transform:none;color:var(--yellow)}
 @media(max-width:860px){
@@ -288,52 +282,33 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:860px){.seal{display:none}}
 @media (prefers-reduced-motion:reduce){.seal{animation:none}.bus{transition:none}}
-/* RODAPÉ: pôster de viagem vintage */
-.foot{position:relative;background:#f1e5c8;color:var(--espresso);overflow:hidden;padding-bottom:28px;isolation:isolate}
-.foot::after{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .37 0 0 0 0 .18 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.35;mix-blend-mode:multiply;pointer-events:none}
-.stripes{display:grid;gap:5px;padding-top:5px}
-.stripes i{display:block;height:9px}
-.stripes i:nth-child(1){background:var(--red)}.stripes i:nth-child(2){background:#f2b632}.stripes i:nth-child(3){background:var(--green)}
-.poster{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(64px,8vw,104px) max(5vw,16px) clamp(48px,6vw,72px)}
-.ptag{font:700 12px/1.3 var(--label);text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
-.pkick{margin-top:14px;font:clamp(44px,4.6vw,64px)/.95 var(--script);color:var(--espresso);text-wrap:balance}
-.ptext{margin-top:16px;max-width:30ch;font-size:16px;color:#6e4a3f}
-.pr{text-align:right;justify-self:end}
-.pverse{margin-top:14px;font:clamp(26px,2.4vw,34px)/1.15 var(--script);color:var(--green);max-width:16ch;margin-left:auto;text-wrap:balance}
-.arch{position:relative;width:clamp(240px,24vw,320px);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:#f2b632;border:3px solid var(--espresso);box-shadow:0 0 0 8px #f1e5c8,0 0 0 11px var(--espresso),10px 14px 0 11px rgba(94,45,45,.18)}
-.rays{position:absolute;left:50%;top:62%;width:260%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#f7d27a 0 7.5deg,#f2b632 7.5deg 15deg);animation:rays 70s linear infinite}
-@keyframes rays{to{rotate:360deg}}
-.arch img{position:absolute;left:50%;top:56%;width:84%;height:auto;translate:-50% -50%;filter:drop-shadow(0 6px 0 rgba(94,45,45,.35));animation:float 6s ease-in-out infinite}
-@keyframes float{50%{translate:-50% calc(-50% - 8px)}}
-.pass{display:grid;grid-template-columns:minmax(0,1fr) auto;max-width:980px;margin:0 auto;background:#fbf4e3;border:2px solid var(--espresso);border-radius:14px;box-shadow:6px 6px 0 var(--espresso);position:relative}
-.pass-main{padding:22px clamp(18px,3vw,32px)}
-.pass-h{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--espresso);font:700 13px/1 var(--label);text-transform:uppercase;letter-spacing:.08em}
-.pass-h span:first-child{color:var(--red)}
-.pass-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0 0}
-.pass-f dt{font:700 11px/1 var(--label);text-transform:uppercase;color:#8b6b5e}
-.pass-f dd{margin:6px 0 0;font:clamp(18px,1.7vw,22px)/1.05 var(--display);text-transform:uppercase;white-space:nowrap}
-.pass-f div:last-child dd{color:var(--red)}
-.pass-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 26px;border-left:2px dashed var(--espresso);position:relative}
-.pass-stub::before,.pass-stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#f1e5c8;border:2px solid var(--espresso)}
-.pass-stub::before{top:-13px;clip-path:inset(50% 0 0 0)}.pass-stub::after{bottom:-13px;clip-path:inset(0 0 50% 0)}
-.barcode{display:block;width:150px;height:44px;background:repeating-linear-gradient(90deg,var(--espresso) 0 2px,transparent 2px 4px,var(--espresso) 4px 7px,transparent 7px 8px,var(--espresso) 8px 9px,transparent 9px 12px,var(--espresso) 12px 15px,transparent 15px 17px)}
-.fnav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding:clamp(40px,5vw,64px) 16px 0}
-.fnav a{font:700 13px/1 var(--label);text-transform:uppercase;letter-spacing:.06em;color:var(--espresso);text-decoration:none;padding:12px 2px;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .25s,color .25s}
-.fnav a:hover{color:var(--red);background-size:100% 2px}
-.fnav i{font-style:normal;color:var(--red);font-size:12px}
-.fbase{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(94,45,45,.25);margin-inline:max(5vw,16px);font:700 11px/1.4 var(--label);text-transform:uppercase;letter-spacing:.06em;color:#8b6b5e;text-align:center}
-.fcross{display:block;width:88px;aspect-ratio:480/181;background:var(--espresso);-webkit-mask:url(img/marca/cross.webp) center/contain no-repeat;mask:url(img/marca/cross.webp) center/contain no-repeat}
-@media(max-width:900px){.poster{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.arch{order:-1}.pr{text-align:center;justify-self:center}.pverse{margin-inline:auto}.ptext{margin-inline:auto}.pass-f{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.pass{grid-template-columns:minmax(0,1fr)}.pass-stub{border-left:0;border-top:2px dashed var(--espresso);flex-direction:row;justify-content:space-between;flex-wrap:wrap}.pass-stub::before,.pass-stub::after{top:-13px;bottom:auto}.pass-stub::before{left:-13px;clip-path:inset(0 0 0 50%)}.pass-stub::after{left:auto;right:-13px;clip-path:inset(0 50% 0 0)}.barcode{width:110px;height:36px}.pass-f{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.rays,.arch img{animation:none}}
+/* RODAPÉ */
+.foot{position:relative;background:var(--red);color:var(--ivory);overflow:hidden}
+.foot-in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,120px) max(5vw,20px) 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:24px;min-height:clamp(460px,48vw,640px)}
+.foot-txt{position:relative;z-index:2;align-self:center;padding-bottom:clamp(40px,6vw,80px)}
+.fk{font:clamp(56px,7vw,112px)/.92 var(--script);color:var(--ivory)}
+.fbtn{margin-top:32px;background:var(--ivory);color:var(--red);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.fbtn:hover{background:#fff}
+.fl{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px}
+.fl a{font:700 13px/1 var(--label);text-transform:uppercase;color:var(--ivory);text-decoration:none;padding:12px 0;opacity:.85}
+.fl a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sal{justify-self:end;display:block;width:clamp(300px,34vw,470px);aspect-ratio:612/792;margin-bottom:-14%;background:var(--ivory);-webkit-mask:url(img/marca/saleiro-silhueta.svg) center/contain no-repeat;mask:url(img/marca/saleiro-silhueta.svg) center/contain no-repeat;transform-origin:50% 90%;animation:walk 2.4s ease-in-out infinite}
+@keyframes walk{0%,100%{rotate:-5deg;translate:0 0}50%{rotate:5deg;translate:0 -10px}}
+.fb{position:relative;z-index:2;display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:18px max(5vw,20px) 22px;font:700 12px/1 var(--label);text-transform:uppercase;color:var(--ivory)}
+.fcross{display:block;width:80px;aspect-ratio:480/181;background:var(--ivory);-webkit-mask:url(img/marca/cross.webp) center/contain no-repeat;mask:url(img/marca/cross.webp) center/contain no-repeat}
+@media(max-width:760px){
+  .foot-in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;min-height:0;padding-top:72px;gap:0}
+  .foot-txt{padding-bottom:28px}
+  .fl{justify-content:center}
+  .sal{justify-self:center;width:min(70vw,300px);margin-bottom:-2px}
+  .fb{border-top:2px solid rgba(255,246,226,.25)}
+  .fb{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.sal{animation:none}}
 
 @media(max-width:760px){
   .hero{background-position:68% 62%}
   .hero-body{padding:80px 20px 104px}
-  .ticket>div{padding:14px 6px 12px}
-  .ticket small{font-size:11px}
-  .ticket span{font-size:12px}
-  .ticket b{font-size:min(22px,5.6vw)}
   .hero h1{width:min(88vw,calc(44svh * 1.166))}
 }
 </style>
@@ -355,17 +330,12 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
   </div>
 </header>
 
-<div data-hd="light" class="ticket" role="group" aria-label="Datas da viagem">
-  <div><small>Ida</small><b>Sex, 5 fev</b><span>Saída da IBB</span></div>
-  <div><small>Volta</small><b>Ter, 9 fev</b><span>Terça de Carnaval</span></div>
-  <div><small>Faltam</small><b id="cdN">67 dias</b><span id="cdT">para a VM 2027</span></div>
-</div>
 
 <section data-hd="light" class="band welcome" id="sobre">
   <div class="wrap w-grid">
     <div class="w-text">
       <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13" rx="2.5"/><path d="M4 10.5h16M7 16.5v3M17 16.5v3"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/></svg></span><span>A Viagem Missionária</span></h2>
-      <p class="lead">A VM é a nossa Viagem Missionária: alguns dias em que a igreja vai até onde as pessoas estão. Desta vez, o destino é Ponta Grossa, no coração dos Campos Gerais do Paraná.</p>
+      <p class="lead">A VM é a viagem missionária da nossa igreja. Em fevereiro de 2027, vamos para Ponta Grossa, no Paraná.</p>
     </div>
     <div class="gal" aria-roledescription="galeria" aria-label="Fotos da VM">
       <div class="gal-track" id="galTrack" tabindex="0">
@@ -384,7 +354,7 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
       </div>
     </div>
     <div class="w-more">
-      <p>Vamos servir junto com a igreja local, levar o evangelho de casa em casa, cuidar de quem precisa e, na volta, compartilhar com a igreja o que vivemos.</p>
+      <p>Lá, servimos junto com a igreja local: na rua, de casa em casa e nos cultos. Não precisa ter ido antes.</p>
       <div class="cta-in"><a class="btn btn-sm" href="#inscricao">Fazer inscrição</a></div>
     </div>
   </div>
@@ -412,11 +382,7 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
         </svg>
         <div class="stamp" aria-hidden="true"><div><img src="img/selo.webp" alt="" width="240" height="300" loading="lazy"><span>VM 2027</span></div></div>
       </div>
-      <ul class="cp-lines">
-        <li><span>Para</span><b>Ponta Grossa, PR</b></li>
-        <li><span>Quando</span><b>5 a 9 de fevereiro</b></li>
-        <li><span>De</span><b>Pé na Estrada</b></li>
-      </ul>
+      
     </div>
   </article>
 </section>
@@ -456,15 +422,14 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
     <div class="inf-grid">
       <figure class="inf-photo">
         <img src="img/casas.webp" alt="Paredão de pedra com vegetação verde e casinhas de telhado laranja em primeiro plano" loading="lazy" width="1600" height="906">
-        <figcaption><span>Destino</span>Ponta Grossa</figcaption>
       </figure>
       <div class="inf-side">
         <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Informações</span></h2>
         <dl class="facts">
-          <div><dt>Destino</dt><dd><b>Ponta Grossa, PR</b><span>Campos Gerais do Paraná</span></dd></div>
-          <div><dt>Quando</dt><dd><b>5 a 9 de fevereiro</b><span>Sexta-feira até a terça de Carnaval, 2027</span></dd></div>
+          <div><dt>Destino</dt><dd><b>Ponta Grossa, PR</b></dd></div>
+          <div><dt>Quando</dt><dd><b>5 a 9 de fevereiro</b><span>De sexta a terça de Carnaval, 2027</span></dd></div>
           <div><dt>Saída</dt><dd><b>IBB</b><span>Horário a confirmar</span></dd></div>
-          <div><dt>Valor</dt><dd><b>A confirmar</b><span>Valor e formas de pagamento</span></dd></div>
+          <div><dt>Valor</dt><dd><b>A confirmar</b><span>Pagamento pelo Prover</span></dd></div>
         </dl>
         <div class="cta-in"><a class="btn btn-sm" href="#inscricao">Fazer inscrição</a></div>
       </div>
@@ -473,10 +438,10 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
     <div class="road" id="road">
       <div class="asphalt" aria-hidden="true"><i></i><img class="bus" src="img/marca/onibus.svg" alt="" width="223" height="81"></div>
       <ol class="route">
-        <li style="--n:0"><span class="stop">1</span><small>Agora</small><h4>Inscrição</h4><p>Faça sua inscrição no site oficial e garanta a vaga.</p></li>
-        <li style="--n:1"><span class="stop">2</span><small>Antes da viagem</small><h4>Preparação</h4><p>Encontros de treinamento e oração com a equipe.</p></li>
-        <li style="--n:2"><span class="stop">3</span><small>Sex, 5 fev</small><h4>Pé na estrada</h4><p>Saída da IBB rumo a Ponta Grossa.</p></li>
-        <li style="--n:3"><span class="stop">4</span><small>Ter, 9 fev</small><h4>Volta e testemunho</h4><p>Voltamos e contamos à igreja o que Deus fez.</p></li>
+        <li style="--n:0"><span class="stop">1</span><h4>Inscrição</h4><p>Pelo Prover.</p></li>
+        <li style="--n:1"><span class="stop">2</span><h4>Preparação</h4><p>Encontros de treinamento e oração com a equipe.</p></li>
+        <li style="--n:2"><span class="stop">3</span><h4>Pé na estrada</h4><p>Saída da IBB na sexta, 5 de fevereiro.</p></li>
+        <li style="--n:3"><span class="stop">4</span><h4>Volta e testemunho</h4><p>Volta na terça de Carnaval.</p></li>
       </ol>
     </div>
   </div>
@@ -524,55 +489,23 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
   <div class="wrap insc">
     <div class="mascot"><img src="img/marca/saleiro.svg" alt="Saleirinho, o mascote do Pé na Estrada" width="612" height="792"></div>
     <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg></span><span>Inscrições</span></h2>
-    <p>As inscrições são feitas pelo site oficial. Lá você encontra o formulário, os valores e as formas de pagamento.</p>
-    <a class="btn btn-big js-insc" href="#inscricao" target="_blank" rel="noopener">Fazer minha inscrição <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    <p class="fine">Você será levado ao site de inscrição em uma nova aba.</p>
+    <p>As inscrições são feitas pelo Prover. Lá você preenche seus dados e faz o pagamento.</p>
+    <a class="btn btn-big js-insc" href="#inscricao" target="_blank" rel="noopener">Inscrever-se no Prover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </div>
 </section>
 
-<footer data-hd="light" class="foot" id="rodape">
-  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap poster">
-    <div class="pside pl">
-      <p class="ptag">Nº 27 · Viagem Missionária</p>
-      <p class="pkick">Nos vemos na estrada</p>
-      <p class="ptext">Saída da IBB rumo a Ponta Grossa, PR. De 5 a 9 de fevereiro de 2027.</p>
+<footer data-hd="dark" class="foot" id="rodape">
+  <div class="foot-in">
+    <div class="foot-txt">
+      <p class="fk">Nos vemos<br>na estrada</p>
+      <a class="btn btn-sm fbtn" href="#inscricao">Fazer inscrição</a>
+      <nav class="fl" aria-label="Rodapé">
+        <a href="#sobre">A VM</a><a href="#infos">Informações</a><a href="#levar">O que levar</a><a href="#topo">Topo ↑</a>
+      </nav>
     </div>
-    <div class="arch" aria-hidden="true">
-      <div class="rays"></div>
-      <img src="img/marca/logo.svg" alt="" width="692" height="594" loading="lazy">
-    </div>
-    <div class="pside pr">
-      <p class="ptag">Romanos 10:15 (NVT)</p>
-      <p class="pverse">Como são belos os pés dos mensageiros que trazem boas-novas!</p>
-    </div>
+    <span class="sal" aria-hidden="true"></span>
   </div>
-  <div class="wrap">
-    <div class="pass">
-      <div class="pass-main">
-        <p class="pass-h"><span>Passagem</span><span>Ida e volta</span></p>
-        <dl class="pass-f">
-          <div><dt>Passageiro</dt><dd>Você</dd></div>
-          <div><dt>De</dt><dd>IBB</dd></div>
-          <div><dt>Para</dt><dd>Ponta Grossa</dd></div>
-          <div><dt>Ida</dt><dd>05.02.27</dd></div>
-          <div><dt>Volta</dt><dd>09.02.27</dd></div>
-          <div><dt>Faltam</dt><dd id="fDays">67 dias</dd></div>
-        </dl>
-      </div>
-      <div class="pass-stub">
-        <span class="barcode" aria-hidden="true"></span>
-        <a class="btn btn-sm" href="#inscricao">Fazer inscrição</a>
-      </div>
-    </div>
-  </div>
-  <nav class="fnav" aria-label="Rodapé">
-    <a href="#sobre">A Viagem Missionária</a><i aria-hidden="true">✦</i><a href="#infos">Informações</a><i aria-hidden="true">✦</i><a href="#levar">O que levar</a><i aria-hidden="true">✦</i><a href="#inscricao">Inscrições</a><i aria-hidden="true">✦</i><a href="#topo">Voltar ao topo ↑</a>
-  </nav>
-  <div class="fbase">
-    <span class="fcross" aria-label="Cross"></span>
-    <span>Viagem Missionária Pé na Estrada · IBB · 2027</span>
-  </div>
+  <div class="fb"><span class="fcross" role="img" aria-label="Cross"></span><span>IBB · 2027</span></div>
 </footer>
 
 <script>
@@ -586,19 +519,12 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
   const go=dir=>{const i=Math.max(0,Math.min(cards.length-1,cur()+dir));cards[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})};
   document.querySelectorAll('.gal-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.dir)));
   tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
-  {const n=document.getElementById('cdN'),t=document.getElementById('cdT');
-   const now=new Date(),start=new Date(2027,1,5),end=new Date(2027,1,10);
-   const d=Math.ceil((start-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-   if(now>=end){n.textContent='Até a próxima';t.textContent='Obrigado por orar e ir'}
-   else if(d<=0){n.textContent='É agora';t.textContent='A VM está acontecendo'}
-   else{n.textContent=d+(d===1?' dia':' dias');t.textContent='para a VM 2027'}}
   {const boxes=[...document.querySelectorAll('#bag input')],pr=document.getElementById('lvProg'),K='vm-mala-v2';
    let saved=[];try{saved=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
    boxes.forEach(b=>{b.checked=saved.includes(b.id)});
    const upd=()=>{const c=boxes.filter(b=>b.checked);pr.textContent=c.length===boxes.length?'Mala pronta!':c.length+' de '+boxes.length+' na mala';try{localStorage.setItem(K,JSON.stringify(c.map(b=>b.id)))}catch(e){}};
    boxes.forEach(b=>b.addEventListener('change',upd));
    document.getElementById('lvReset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});upd();}
-  {const fd=document.getElementById('fDays'),n=document.getElementById('cdN');if(fd&&n)fd.textContent=n.textContent;}
   // logo da capa sobe e encolhe até o cabeçalho, acompanhando a rolagem
   {const h1=document.querySelector('.hero h1'),dock=document.getElementById('dock'),fade=[...document.querySelectorAll('.kicker,.hero-btn')];
    let c0=null,s0=1,tk=false;
@@ -615,6 +541,14 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
    addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});
    addEventListener('resize',()=>{h1.style.transform='';tgt=measure();run()});
    addEventListener('load',()=>{tgt=measure();run()});run();}
+  // celular: a faixa da estrada se desenha com a rolagem e acende as paradas
+  {const road=document.getElementById('road'),mq=matchMedia('(max-width:860px)');
+   if(road){const stops=[...road.querySelectorAll('.route li')];let tk=false;
+     const run=()=>{tk=false;if(!mq.matches){stops.forEach(l=>l.classList.remove('done'));return}
+       const r=road.getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));
+       road.style.setProperty('--k',k.toFixed(3));
+       stops.forEach(l=>{const st=l.querySelector('.stop'),sy=st.getBoundingClientRect().top-r.top+st.offsetHeight/2;l.classList.toggle('done',k*r.height>=sy)})};
+     addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();}}
   // cabeçalho: cor do logo conforme o fundo
   {const tb=document.getElementById('topbar'),zones=[...document.querySelectorAll('[data-hd]')];
    const tone=()=>{const y=40;let t='dark';for(const z of zones){const r=z.getBoundingClientRect();if(r.top<=y&&r.bottom>y){t=z.dataset.hd;break}}tb.dataset.tone=t;tb.classList.toggle('past',scrollY>innerHeight*.8)};
@@ -622,14 +556,14 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
   // animações de rolagem
   {const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
    const set=(sel,cls,step,base)=>document.querySelectorAll(sel).forEach((e,i)=>{e.classList.add('rv');if(cls)e.classList.add(cls);e.style.setProperty('--d',((base||0)+i*(step||0))+'ms')});
-   set('.ticket','rv-s');
+   
    set('.welcome h2','rv-l');set('.welcome .lead','',0,120);set('.w-more','',0,200);set('.gal','rv-r',0,150);set('.gal-ctl','',0,300);
    set('.card-post','rv-tilt');
    set('.fazer h2','rv-s');set('.fazer .sub','',0,120);set('.nest>div','rv-pop',160,120);set('.nest-ps span','rv-pop',90,500);set('.all-t','');set('.bt','rv-s',90);
    set('.inf-photo','rv-l');set('.inf-side h2','rv-r');set('.facts>div','rv-r',110,120);set('.route-t','rv-l');set('.route li','',260,500);
    set('.levar h2','rv-l');set('.levar-head p','',0,150);set('.bag fieldset','',130);set('.bag label','rv-l',35,200);
    set('.mascot','rv-pop');set('.inscricao h2','rv-s',0,150);set('.insc>p','',0,250);set('.btn-big','rv-s',0,350);
-   set('.arch','rv-pop');set('.pl','rv-l',0,150);set('.pr','rv-r',0,150);set('.pass','rv-tilt');set('.fnav','');set('.cta-row','rv-s');
+   set('.foot-txt','rv-l');set('.cta-row','rv-s');
    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
       if(t.classList.contains('card-post')){const st=t.querySelector('.stamp'),pm=t.querySelector('.postmark');setTimeout(()=>{st&&st.classList.add('stamp-in');pm&&pm.classList.add('in')},500)}
       if(t.classList.contains('mascot'))setTimeout(()=>t.classList.add('bob'),900);
