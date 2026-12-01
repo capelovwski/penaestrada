@@ -283,28 +283,28 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
 @media(max-width:860px){.seal{display:none}}
 @media (prefers-reduced-motion:reduce){.seal{animation:none}.bus{transition:none}}
 /* RODAPÉ */
-.foot{position:relative;background:var(--red);color:var(--ivory);overflow:hidden}
-.foot-in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,120px) max(5vw,20px) 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:24px;min-height:clamp(460px,48vw,640px)}
-.foot-txt{position:relative;z-index:2;align-self:center;padding-bottom:clamp(40px,6vw,80px)}
+.foot{position:relative;display:flex;flex-direction:column;background:var(--red);color:var(--ivory);overflow:hidden;isolation:isolate}
+.foot-in{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(80px,9vw,128px) max(5vw,20px) clamp(56px,6vw,88px);min-height:clamp(520px,50vw,700px);display:flex;align-items:center}
+.foot-txt{position:relative;z-index:2;max-width:56%}
 .fk{font:clamp(56px,7vw,112px)/.92 var(--script);color:var(--ivory)}
 .fbtn{margin-top:32px;background:var(--ivory);color:var(--red);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .fbtn:hover{background:#fff}
 .fl{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px}
 .fl a{font:700 13px/1 var(--label);text-transform:uppercase;color:var(--ivory);text-decoration:none;padding:12px 0;opacity:.85}
 .fl a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.sal{justify-self:end;display:block;width:clamp(300px,34vw,470px);aspect-ratio:612/792;margin-bottom:-14%;background:var(--ivory);-webkit-mask:url(img/marca/saleiro-silhueta.svg) center/contain no-repeat;mask:url(img/marca/saleiro-silhueta.svg) center/contain no-repeat;transform-origin:50% 90%;animation:walk 2.4s ease-in-out infinite}
-@keyframes walk{0%,100%{rotate:-5deg;translate:0 0}50%{rotate:5deg;translate:0 -10px}}
-.fb{position:relative;z-index:2;display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:18px max(5vw,20px) 22px;font:700 12px/1 var(--label);text-transform:uppercase;color:var(--ivory)}
+.sal{position:absolute;z-index:1;right:-6vw;bottom:-11%;display:block;width:clamp(400px,40vw,600px);aspect-ratio:612/792;background:var(--ivory);-webkit-mask:url(img/marca/saleiro-silhueta.svg) center/contain no-repeat;mask:url(img/marca/saleiro-silhueta.svg) center/contain no-repeat;pointer-events:none}
+.fb{position:relative;z-index:2;display:flex;align-items:center;gap:14px;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,20px) 26px;font:700 12px/1 var(--label);text-transform:uppercase;color:var(--ivory)}
 .fcross{display:block;width:80px;aspect-ratio:480/181;background:var(--ivory);-webkit-mask:url(img/marca/cross.webp) center/contain no-repeat;mask:url(img/marca/cross.webp) center/contain no-repeat}
 @media(max-width:760px){
-  .foot-in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;min-height:0;padding-top:72px;gap:0}
-  .foot-txt{padding-bottom:28px}
-  .fl{justify-content:center}
-  .sal{justify-self:center;width:min(70vw,300px);margin-bottom:-2px}
-  .fb{border-top:2px solid rgba(255,246,226,.25)}
-  .fb{justify-content:center}
+  .fb{order:-1;padding:28px 20px 0;justify-content:space-between}
+  .fcross{width:92px}
+  .foot-in{display:block;min-height:max(720px,190vw);padding:44px 20px 0}
+  .foot-txt{max-width:none}
+  .fk{font-size:clamp(52px,15vw,72px)}
+  .fl{flex-direction:column;align-items:flex-start;gap:0;margin-top:28px}
+  .fl a{padding:11px 0}
+  .sal{right:-20vw;bottom:-16vw;width:min(96vw,460px)}
 }
-@media (prefers-reduced-motion:reduce){.sal{animation:none}}
 
 @media(max-width:760px){
   .hero{background-position:68% 62%}
@@ -503,8 +503,8 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
         <a href="#sobre">A VM</a><a href="#infos">Informações</a><a href="#levar">O que levar</a><a href="#topo">Topo ↑</a>
       </nav>
     </div>
-    <span class="sal" aria-hidden="true"></span>
   </div>
+  <span class="sal" aria-hidden="true"></span>
   <div class="fb"><span class="fcross" role="img" aria-label="Cross"></span><span>IBB · 2027</span></div>
 </footer>
 
