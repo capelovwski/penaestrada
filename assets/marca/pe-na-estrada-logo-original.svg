@@ -3,15 +3,15 @@
   <defs>
     <style>
       .cls-1 {
-        fill: #eb3330;
+        fill: #FFCC34;
       }
 
       .cls-2 {
-        fill: #e9e4d2;
+        fill: #E9E9E9;
       }
 
       .cls-3 {
-        fill: #1c3c25;
+        fill: #98379F;
       }
     </style>
   </defs>
