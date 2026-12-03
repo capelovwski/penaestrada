@@ -74,7 +74,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 .hero h1{position:relative}
 .hero h1 canvas{position:absolute;left:-14%;top:-14%;width:128%;height:128%;pointer-events:none}
 .hero h1.is3d img{visibility:hidden}
-.hero h1 img{width:100%;height:auto;filter:drop-shadow(0 6px 0 #1c3c25) drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+.hero h1 img{width:100%;height:auto;filter:drop-shadow(0 6px 0 #98379F) drop-shadow(0 10px 24px rgba(0,0,0,.35))}
 .btn-sm{min-height:44px;padding:0 22px;font-size:14px;line-height:1;letter-spacing:.02em;box-shadow:0 3px 0 var(--espresso)}
 .btn-sm:hover{background:#7d2b84}
 .hero-btn{margin-top:clamp(24px,4vh,40px);box-shadow:0 3px 0 var(--espresso),0 8px 20px rgba(0,0,0,.25)}
@@ -287,7 +287,11 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .route::before{transform:none}.bob,.stamp-in,.postmark.in{animation:none}}
 .seal{position:absolute;right:max(4vw,16px);bottom:110px;width:clamp(120px,11vw,160px);z-index:1;animation:spin 24s linear infinite;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 @keyframes spin{to{transform:rotate(360deg)}}
+.hflag{position:absolute;left:max(4vw,16px);bottom:110px;width:clamp(140px,13vw,200px);height:auto;z-index:1;transform-origin:14% 94%;rotate:-6deg;animation:wave 6s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));pointer-events:none}
+@keyframes wave{50%{transform:rotate(5deg)}}
 @media(max-width:860px){.seal{display:none}}
+@media(max-width:860px){.hflag{width:104px;bottom:28px;left:16px}}
+@media (prefers-reduced-motion:reduce){.hflag{animation:none}}
 @media (prefers-reduced-motion:reduce){.seal{animation:none}.bus{transition:none}}
 /* TEXTURA */
 body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(img/grain.webp) 0 0/160px 160px;opacity:.38;transform:translateZ(0)}
@@ -335,6 +339,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
   </header>
 <header data-hd="dark" class="hero" id="topo">
   <img decoding="async" class="seal" src="img/marca/selo.svg" alt="" aria-hidden="true" width="300" height="300">
+  <img decoding="async" class="hflag" src="img/marca/bandeirinha.svg" alt="" aria-hidden="true" width="242" height="200">
   <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/estrada-m.webp"><img class="hero-bg" src="img/estrada-1400.webp" srcset="img/estrada-1400.webp 1400w, img/estrada-1800.webp 1800w, img/estrada-2200.webp 2200w" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="2200" height="1457"></picture>
   <div class="hero-body">
     <p class="kicker"><span>Ponta Grossa, PR</span><span>Viagem Missionária</span></p>
