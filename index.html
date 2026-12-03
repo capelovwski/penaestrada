@@ -192,6 +192,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 .ph1{left:0;top:2%;width:70%;aspect-ratio:3/2;rotate:-3deg}
 .ph2{right:0;top:20%;width:42%;aspect-ratio:3/4;rotate:3deg;z-index:2}
 .ph3{left:7%;bottom:2%;width:64%;aspect-ratio:16/10;rotate:1.5deg;z-index:3}
+.flag27{position:absolute;right:-3%;bottom:3%;width:38%;height:auto;z-index:4;rotate:-10deg;filter:drop-shadow(0 12px 18px rgba(0,0,0,.3));pointer-events:none}
 .inf-side h2{color:var(--yellow)}
 .facts{margin:28px 0 0}
 .facts>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;border-top:2px solid rgba(233,233,233,.22)}
@@ -297,6 +298,10 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 .fk{font:clamp(56px,7vw,112px)/.92 var(--script);color:var(--ivory)}
 .fbtn{margin-top:32px;background:var(--ivory);color:var(--red);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .fbtn:hover{background:#fff}
+/* Botões sobre fundo escuro, roxo ou foto: amarelo com texto carvão */
+.hero-btn,.topbar[data-tone=dark] .go,.verse .btn,.infos .btn,.levar .btn{background:var(--yellow);color:var(--carbon);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero-btn:hover,.topbar[data-tone=dark] .go:hover,.verse .btn:hover,.infos .btn:hover,.levar .btn:hover{background:#ffd95e}
+.topbar .go{transition:transform .15s,background-color .3s,color .3s}
 .fl{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px}
 .fl a{font:700 13px/1 var(--label);text-transform:uppercase;color:var(--ivory);text-decoration:none;padding:12px 0;opacity:.85}
 .fl a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
@@ -441,6 +446,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
         <figure class="ph ph1"><img decoding="async" src="img/pg-paredao-s.webp" srcset="img/pg-paredao-s.webp 560w, img/pg-paredao.webp 1000w" sizes="(max-width:860px) 70vw, 420px" alt="Paredão de pedra coberto de mata, com vales ao fundo" loading="lazy" width="1000" height="667"></figure>
         <figure class="ph ph2"><img decoding="async" src="img/pg-morro-s.webp" srcset="img/pg-morro-s.webp 560w, img/pg-morro.webp 760w" sizes="(max-width:860px) 42vw, 260px" alt="Morro de pedra sob céu azul com nuvens" loading="lazy" width="760" height="1013"></figure>
         <figure class="ph ph3"><img decoding="async" src="img/casas-s.webp" srcset="img/casas-s.webp 640w, img/casas.webp 1600w" sizes="(max-width:860px) 68vw, 400px" alt="Casinhas de telhado laranja no meio da vegetação, com um paredão de pedra atrás" loading="lazy" width="1600" height="906"></figure>
+        <img class="flag27" src="img/marca/bandeirinha.svg" alt="" aria-hidden="true" width="242" height="200" loading="lazy" decoding="async">
       </div>
       <div class="inf-side">
         <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Informações</span></h2>
