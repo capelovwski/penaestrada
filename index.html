@@ -305,7 +305,7 @@ html.loading,html.loading body{overflow:hidden}
 .ld-t{text-align:center;white-space:nowrap;font:clamp(30px,6vw,40px)/1 var(--script);color:var(--green);margin:0;opacity:0;animation:ld-fade .5s ease .5s forwards}
 @keyframes ld-fade{to{opacity:1}}
 .ld-bar{width:100%;height:10px;border-radius:999px;background:rgba(35,35,35,.15);overflow:hidden}
-.ld-bar i{display:block;height:100%;width:100%;background:var(--green);border-radius:inherit;transform:scaleX(var(--ld,0));transform-origin:left;transition:transform .35s ease}
+.ld-bar i{display:block;height:100%;width:100%;background:var(--green);border-radius:inherit;transform:scaleX(0);transform-origin:left}
 .ld-p{font:700 13px/1 var(--label);text-transform:uppercase;letter-spacing:.04em;margin:0}
 .loader.out{transform:translateY(-100%);border-radius:0 0 50% 50%/0 0 14vh 14vh}
 .loader.out .ld-sal{animation:none;transform:translateY(-30%);transition:transform .4s cubic-bezier(.3,0,.2,1)}
@@ -358,12 +358,16 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 </div>
 <script>{
 const d=document.documentElement,L=document.getElementById('loader'),B=document.getElementById('ldBar'),P=document.getElementById('ldPct'),t0=performance.now();
-d.classList.add('loading');let shown=0,done=false;
-const set=v=>{v=Math.max(shown,Math.min(1,v));shown=v;L.style.setProperty('--ld',v);B.style.transform='scaleX('+v+')';P.textContent=Math.round(v*100)+'%'};
-const prog=()=>{const im=[...document.images].filter(i=>i.loading!=='lazy'&&!i.closest('#loader'));if(!im.length)return .3;return im.filter(i=>i.complete).length/im.length*.9};
-const tick=()=>{if(done)return;set(Math.max(prog(),Math.min(.85,(performance.now()-t0)/2500)));requestAnimationFrame(tick)};requestAnimationFrame(tick);
-const end=()=>{if(done)return;done=true;set(1);const wait=Math.max(0,1500-(performance.now()-t0));setTimeout(()=>{L.classList.add('out');d.classList.remove('loading');setTimeout(()=>L.remove(),900)},wait+250)};
-addEventListener('load',end,{once:true});setTimeout(end,7000);
+d.classList.add('loading');let v=0,last=t0,loaded=false,out=false;
+/* A barra anda suave: se aproxima de 95% enquanto a página carrega e completa depois do load, sem saltos */
+const step=now=>{if(out)return;const dt=Math.min(64,now-last);last=now;
+  const el=now-t0,goal=loaded?1:.95*(1-Math.exp(-el/1800));
+  v=Math.min(goal,v+dt*(loaded?Math.max(1/1600,(1-v)/Math.max(300,1500-el)):1/1600));
+  B.style.transform='scaleX('+v+')';P.textContent=Math.floor(v*100)+'%';
+  if(loaded&&v>=1){out=true;setTimeout(()=>{L.classList.add('out');d.classList.remove('loading');setTimeout(()=>L.remove(),900)},250);return}
+  requestAnimationFrame(step)};
+requestAnimationFrame(step);
+addEventListener('load',()=>{loaded=true},{once:true});setTimeout(()=>{loaded=true},7000);
 }</script>
 
   <header class="topbar" id="topbar" data-tone="dark">
