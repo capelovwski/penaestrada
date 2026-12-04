@@ -97,7 +97,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outl
 .welcome{overflow-x:clip}
 .welcome h2{color:var(--red)}
 .welcome .lead{margin-top:22px;font-size:19px;max-width:50ch}
-.w-more p{margin-top:22px;max-width:52ch}
+.w-more p{margin-top:22px;max-width:52ch}.w-more p+p{margin-top:12px}
 .welcome .lnk{margin-top:32px;color:var(--red)}
 .gal-track{position:relative;display:grid;padding:18px 0 72px;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gal-track::-webkit-scrollbar{display:none}
@@ -293,6 +293,23 @@ input,select{font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:50
 @media(max-width:600px){.hero h1 img.hflag{left:78%;width:26%;top:0}}
 @media (prefers-reduced-motion:reduce){.hflag{animation:none}}
 @media (prefers-reduced-motion:reduce){.seal{animation:none}.bus{transition:none}}
+/* TELA DE CARREGAMENTO: o saleirinho sobe, acena e some com a cortina */
+.loader{display:none}
+.js .loader{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:var(--yellow);color:var(--carbon);transition:transform .8s cubic-bezier(.7,0,.2,1),border-radius .8s cubic-bezier(.7,0,.2,1)}
+html.loading,html.loading body{overflow:hidden}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:18px;width:min(320px,80vw);text-align:center}
+.ld-win{width:min(260px,52vw);aspect-ratio:612/830;overflow:hidden;border-bottom:6px solid var(--green);flex:none}
+.ld-sal{display:block;width:100%;max-width:none;height:auto;transform:translateY(100%);animation:ld-up .7s cubic-bezier(.2,1.2,.4,1) .15s forwards,ld-hop .9s ease-in-out 1s infinite}
+@keyframes ld-up{to{transform:translateY(2%)}}
+@keyframes ld-hop{0%,100%{transform:translateY(2%) rotate(0)}30%{transform:translateY(-3%) rotate(-4deg)}60%{transform:translateY(2%) rotate(3deg)}}
+.ld-t{text-align:center;white-space:nowrap;font:clamp(30px,6vw,40px)/1 var(--script);color:var(--green);margin:0;opacity:0;animation:ld-fade .5s ease .5s forwards}
+@keyframes ld-fade{to{opacity:1}}
+.ld-bar{width:100%;height:10px;border-radius:999px;background:rgba(35,35,35,.15);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:100%;background:var(--green);border-radius:inherit;transform:scaleX(var(--ld,0));transform-origin:left;transition:transform .35s ease}
+.ld-p{font:700 13px/1 var(--label);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.loader.out{transform:translateY(-100%);border-radius:0 0 50% 50%/0 0 14vh 14vh}
+.loader.out .ld-sal{animation:none;transform:translateY(-30%);transition:transform .4s cubic-bezier(.3,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.ld-sal{animation:none;transform:translateY(2%)}.ld-t{animation:none;opacity:1}.js .loader{transition:opacity .4s}.loader.out{transform:none;opacity:0}}
 /* TEXTURA */
 body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(img/grain.webp) 0 0/160px 160px;opacity:.38;transform:translateZ(0)}
 /* RODAPÉ */
@@ -331,6 +348,23 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 </style>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <div class="ld-win"><img class="ld-sal" src="img/marca/saleiro.svg" alt="" width="612" height="792"></div>
+    <p class="ld-t">Arrumando a mala…</p>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <p class="ld-p" id="ldPct">0%</p>
+  </div>
+</div>
+<script>{
+const d=document.documentElement,L=document.getElementById('loader'),B=document.getElementById('ldBar'),P=document.getElementById('ldPct'),t0=performance.now();
+d.classList.add('loading');let shown=0,done=false;
+const set=v=>{v=Math.max(shown,Math.min(1,v));shown=v;L.style.setProperty('--ld',v);B.style.transform='scaleX('+v+')';P.textContent=Math.round(v*100)+'%'};
+const prog=()=>{const im=[...document.images].filter(i=>i.loading!=='lazy'&&!i.closest('#loader'));if(!im.length)return .3;return im.filter(i=>i.complete).length/im.length*.9};
+const tick=()=>{if(done)return;set(Math.max(prog(),Math.min(.85,(performance.now()-t0)/2500)));requestAnimationFrame(tick)};requestAnimationFrame(tick);
+const end=()=>{if(done)return;done=true;set(1);const wait=Math.max(0,1500-(performance.now()-t0));setTimeout(()=>{L.classList.add('out');d.classList.remove('loading');setTimeout(()=>L.remove(),900)},wait+250)};
+addEventListener('load',end,{once:true});setTimeout(end,7000);
+}</script>
 
   <header class="topbar" id="topbar" data-tone="dark">
     <a class="cross" href="#topo" aria-label="Cross, voltar ao início"><span class="cross-logo" aria-hidden="true"></span></a>
@@ -352,7 +386,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
   <div class="wrap w-grid">
     <div class="w-text">
       <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13" rx="2.5"/><path d="M4 10.5h16M7 16.5v3M17 16.5v3"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/></svg></span><span>A Viagem Missionária</span></h2>
-      <p class="lead">A VM é a viagem missionária da nossa igreja. Em fevereiro de 2027, vamos para Ponta Grossa, no Paraná.</p>
+      <p class="lead">A VM é a Viagem Missionária da juventude da Igreja Batista do Bacacheri, Juventude Cross. Em fevereiro de 2027, nossa viagem será para Ponta Grossa, no Paraná.</p>
     </div>
     <div class="gal" aria-roledescription="galeria" aria-label="Fotos da VM">
       <div class="gal-track" id="galTrack" tabindex="0">
@@ -371,7 +405,8 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
       </div>
     </div>
     <div class="w-more">
-      <p>Lá, servimos junto com a igreja local: na rua, de casa em casa e nos cultos. Não precisa ter ido antes.</p>
+      <p>Lá, serviremos ao lado da igreja local, nas ruas, de casa em casa e nos cultos.</p>
+      <p>Não tem problema se esta for sua primeira vez participando! Todos são bem-vindos e encorajados a participar e aprender mais sobre como evangelizar e servir às pessoas ao nosso redor.</p>
       <div class="cta-in"><a class="btn btn-sm" href="#inscricao">Fazer inscrição</a></div>
     </div>
   </div>
@@ -456,9 +491,10 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
         <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Informações</span></h2>
         <dl class="facts">
           <div><dt>Destino</dt><dd><b>Ponta Grossa, PR</b></dd></div>
-          <div><dt>Quando</dt><dd><b>5 a 9 de fevereiro</b><span>De sexta a terça de Carnaval, 2027</span></dd></div>
-          <div><dt>Saída</dt><dd><b>IBB</b><span>Horário a confirmar</span></dd></div>
-          <div><dt>Valor</dt><dd><b>A confirmar</b><span>Pagamento pelo Prover</span></dd></div>
+          <div><dt>Data</dt><dd><b>5 a 9 de fevereiro</b><span>De sexta a terça-feira de Carnaval, em 2027.</span></dd></div>
+          <div><dt>Local de saída</dt><dd><b>Igreja Batista do Bacacheri</b></dd></div>
+          <div><dt>Horário</dt><dd><b>A confirmar</b></dd></div>
+          <div><dt>Valor</dt><dd><b>A confirmar</b><span>O pagamento será feito pelo aplicativo Prover.</span></dd></div>
         </dl>
         <div class="cta-in"><a class="btn btn-sm" href="#inscricao">Fazer inscrição</a></div>
       </div>
@@ -468,9 +504,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
       <div class="asphalt" aria-hidden="true"><i></i><img decoding="async" class="bus" src="img/marca/onibus.svg" alt="" width="223" height="81"></div>
       <ol class="route">
         <li style="--n:0"><span class="stop">1</span><h4>Inscrição</h4><p>Pelo Prover.</p></li>
-        <li style="--n:1"><span class="stop">2</span><h4>Preparação</h4><p>Encontros de treinamento e oração com a equipe.</p></li>
-        <li style="--n:2"><span class="stop">3</span><h4>Pé na estrada</h4><p>Saída da IBB na sexta, 5 de fevereiro.</p></li>
-        <li style="--n:3"><span class="stop">4</span><h4>Volta e testemunho</h4><p>Volta na terça de Carnaval.</p></li>
+        <li style="--n:1"><span class="stop">2</span><h4>Preparação</h4><p>Com encontros de treinamento e oração em equipe.</p></li>
+        <li style="--n:2"><span class="stop">3</span><h4>Pé na estrada</h4><p>Saída da IBB na sexta-feira, 5 de fevereiro.</p></li>
+        <li style="--n:3"><span class="stop">4</span><h4>Retorno</h4><p>Na terça-feira de Carnaval, 9 de fevereiro.</p></li>
       </ol>
     </div>
   </div>
@@ -481,12 +517,12 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
     <div class="levar-head">
       <div>
         <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 4.5V3h5v1.5M9 14h6v3M9 14v3"/></svg></span><span>O que levar</span></h2>
-        <p style="margin-top:16px">Marque o que já está na mala. Suas marcações ficam salvas neste celular ou computador.</p>
+        <p style="margin-top:16px">Marque os itens que já estão na mala. Suas marcações ficarão salvas no celular ou computador que você está usando agora.</p>
       </div>
       <p class="prog" id="lvProg" aria-live="polite">0 de 16 na mala</p>
     </div>
     <div class="bag" id="bag">
-      <fieldset><legend>Na mochila</legend>
+      <fieldset><legend>Utilidades</legend>
         <label><input type="checkbox" id="lv-biblia-caderno-e-caneta"><span>Bíblia, caderno e caneta</span></label>
         <label><input type="checkbox" id="lv-documento-com-foto"><span>Documento com foto</span></label>
         <label><input type="checkbox" id="lv-garrafa-de-agua"><span>Garrafa de água</span></label>
@@ -495,7 +531,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
         <label><input type="checkbox" id="lv-bone-ou-chapeu"><span>Boné ou chapéu</span></label>
       </fieldset>
       <fieldset><legend>Roupas</legend>
-        <label><input type="checkbox" id="lv-roupas-leves-para-5-dias"><span>Roupas leves para 5 dias</span></label>
+        <label><input type="checkbox" id="lv-roupas-leves-para-5-dias"><span>Roupas leves para os 5 dias</span></label>
         <label><input type="checkbox" id="lv-uma-roupa-para-os-cultos"><span>Uma roupa para os cultos</span></label>
         <label><input type="checkbox" id="lv-tenis-confortavel-para-camin"><span>Tênis confortável para caminhar</span></label>
         <label><input type="checkbox" id="lv-chinelo"><span>Chinelo</span></label>
@@ -506,11 +542,11 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
         <label><input type="checkbox" id="lv-itens-de-higiene-pessoal"><span>Itens de higiene pessoal</span></label>
         <label><input type="checkbox" id="lv-toalha-de-banho"><span>Toalha de banho</span></label>
         <label><input type="checkbox" id="lv-roupa-de-cama-ou-saco-de-dor"><span>Roupa de cama ou saco de dormir</span></label>
-        <label><input type="checkbox" id="lv-remedios-de-uso-pessoal"><span>Remédios de uso pessoal<em>A equipe de saúde acompanha e controla os remédios durante a viagem.</em></span></label>
+        <label><input type="checkbox" id="lv-remedios-de-uso-pessoal"><span>Remédios de uso pessoal<em>A equipe de saúde fará o acompanhamento e o controle dos medicamentos durante a viagem.</em></span></label>
       </fieldset>
     </div>
     <button class="reset" type="button" id="lvReset">Desmarcar tudo</button>
-    <p class="note">Lista sugerida. A equipe da VM confirma os itens nos encontros de preparação.</p>
+    <p class="note">Lista sugerida. A equipe da VM irá relembrar os itens durante os encontros de preparação.</p>
   </div>
 </section>
 
@@ -518,7 +554,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
   <div class="wrap insc">
     <div class="mascot"><img decoding="async" src="img/marca/saleiro.svg" alt="Saleirinho, o mascote do Pé na Estrada" width="612" height="792"></div>
     <h2 class="ti"><span class="tbadge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg></span><span>Inscrições</span></h2>
-    <p>As inscrições são feitas pelo Prover. Lá você preenche seus dados e faz o pagamento.</p>
+    <p>As inscrições são feitas pelo Prover. Por lá, você preenche seus dados e efetua o pagamento.</p>
     <a class="btn btn-big js-insc" href="#inscricao" target="_blank" rel="noopener">Inscrever-se no Prover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </div>
 </section>
